@@ -1,7 +1,7 @@
 # NYC Airbnb Market Analysis Pipeline
 
 An automated data pipeline that imports raw Airbnb listing data into MySQL,
-cleans it, and generates market analysis reports — built end-to-end on
+cleans it, and generates market analysis reports  built end-to-end on
 Linux with bash scripting and cron automation.
 
 ## Why this project
