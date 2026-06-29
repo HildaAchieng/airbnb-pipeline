@@ -1,0 +1,19 @@
+# Cron Setup — Airbnb Pipeline
+# Run `crontab -e` and add the lines below (adjust the path to match
+# where you actually cloned/placed this project on your VM).
+
+# Import runs nightly at 1:00 AM — picks up data/listings_incoming.csv
+0 1 * * * /home/youruser/airbnb-pipeline/scripts/import_listings.sh >> /home/youruser/airbnb-pipeline/logs/cron.log 2>&1
+
+# Clean runs at 1:15 AM, after import has finished
+15 1 * * * mysql -u airbnb_app -pchangeme airbnb_analysis < /home/youruser/airbnb-pipeline/sql/clean_listings.sql >> /home/youruser/airbnb-pipeline/logs/cron.log 2>&1
+
+# Report runs at 1:30 AM, after cleaning has finished
+30 1 * * * /home/youruser/airbnb-pipeline/scripts/generate_report.sh >> /home/youruser/airbnb-pipeline/logs/cron.log 2>&1
+
+# ---- Notes ----
+# - Times are staggered (1:00 / 1:15 / 1:30) instead of chained, since a CSV
+#   this size imports in seconds. For bigger datasets you'd want the scripts
+#   to call each other directly rather than relying on a time gap.
+# - Check it's running: `grep CRON /var/log/syslog` or `tail -f logs/cron.log`
+# - To test without waiting for cron: just run each script manually first.
